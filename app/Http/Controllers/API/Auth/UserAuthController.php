@@ -53,19 +53,36 @@ class UserAuthController extends Controller
         }
     }
   
+    /**
+     * تسجيل الدخول مع التحقق من حالة تفعيل رقم الهاتف
+     */
     public function login(Request $request)
     {
         try {
+            // 1. التحقق من صحة المدخلات
             $validator = Validator::make($request->all(), [
                 'phone'    => 'required|string',
                 'password' => 'required|string',
             ]);
+
             if ($validator->fails()) {
                 return ApiResponseClass::sendValidationError('فشل التحقق من صحة البيانات', $validator->errors());
             }
+
+            // 2. البحث عن المستخدم عبر الـ Repository
             $user = $this->userRepository->findByPhone($request->phone);
+
+
             if (!$user || !Hash::check($request->password, $user->password)) {
                 return ApiResponseClass::sendError('رقم الهاتف أو كلمة المرور غير صحيحة', [], 401);
+            }
+            if (is_null($user->phone_verified_at)) {
+                return ApiResponseClass::sendResponse([
+                    'user'         => $user,
+                    'token'        => null, 
+                    'token_type'   => null,
+                    'otp_required' => true 
+                ], 'يرجى تفعيل رقم الهاتف أولاً لإكمال عملية الدخول', 403);
             }
             $token = $user->createToken('user_auth_token')->plainTextToken;
             return ApiResponseClass::sendResponse([
