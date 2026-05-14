@@ -50,10 +50,13 @@ class OTPService
     }
  
 
+    /**
+     * إرسال كود التحقق عبر الواتساب لتطبيق كروتي
+     */
     public function sendOtp($phone, string $otp): bool
     {
         $greetings = ['مرحباً بك', 'أهلاً بك', 'تحية طيبة', 'أهلاً بك عزيزي العميل', 'يا هلا بك'];
-        $systemNames = ['في تطبيق بساط', 'عبر منصة بساط', 'في بساط', 'مع خدمات بساط'];
+        $systemNames = ['في تطبيق كروتي', 'عبر منصة كروتي', 'في كروتي', 'مع خدمات كروتي'];
         $actions = ['كود التحقق الخاص بك هو:', 'رمز الدخول الخاص بك:', 'كود التفعيل هو:', 'الرمز السري الخاص بك:'];
         $warnings = ['لا تشارك هذا الكود مع أحد.', 'يرجى الحفاظ على سرية الكود.', 'هذا الكود سري للغاية.', 'تأكد من عدم مشاركة الرمز.'];
 
@@ -64,20 +67,22 @@ class OTPService
 
         $ref = Str::random(5); 
         $time = now()->format('H:i:s'); 
-
         $message = "{$greeting} {$systemName} 🛡️\n\n";
         $message .= "{$action} *{$otp}*\n";
         $message .= "⏳ صالح لمدة 10 دقائق. {$warning}\n\n";
-    
         $message .= "💡 للمساعدة، يمكنك الرد على هذه الرسالة.\n"; 
-    
         $message .= "`[Ref: {$ref}-{$time}]`";
-
         try {
             $response = $this->evolutionApiService->sendText($phone, $message);
             return $response !== false;
+            
         } catch (\Exception $e) {
-            Log::error('WhatsApp OTP Error: ' . $e->getMessage());
+            Log::error('WhatsApp OTP Error (Karoty App): ' . $e->getMessage(), [
+                'phone' => $phone,
+                'file'  => $e->getFile(),
+                'line'  => $e->getLine()
+            ]);
+            
             return false;
         }
     }
