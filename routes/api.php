@@ -14,3 +14,4 @@ Route::middleware(['auth.sanctum.api'])->group(function () {
 });
 Route::post('/register', [UserAuthController::class, 'register']);
 Route::post('/login', [UserAuthController::class, 'login']);
+Route::get('/users/export', [UserAuthController::class, 'export'])->name('users.export');

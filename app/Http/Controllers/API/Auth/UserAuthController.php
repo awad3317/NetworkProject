@@ -7,6 +7,8 @@ use App\Http\Controllers\Controller;
 use App\Repositories\UserRepository;
 use App\Services\Evolution\OTPService;
 use Exception;
+use App\Exports\UsersExport;
+use Maatwebsite\Excel\Facades\Excel;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
@@ -20,6 +22,10 @@ class UserAuthController extends Controller
     public function __construct(private UserRepository $userRepository, private OtpService $otpService)
     {
         //
+    }
+    public function export() 
+    {
+        return Excel::download(new UsersExport, 'users.xlsx');
     }
     
     public function register(Request $request)
