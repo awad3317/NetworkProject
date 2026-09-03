@@ -31,14 +31,14 @@ Route::get('/car-entry-exit-doc', function () {
             'plate_number' => 'س س ب 2121',
             'color'        => 'رمادي',
             'vin'          => '21',
-            'fuel_percent' => 10, // نسبة البنزين (مؤشر E)
+            'fuel_percent' => 10, 
         ],
         'damages' => [
-    ['x' => 90,  'y' => 35,  'type' => 'X'], // الصدام الأمامي (في المنتصف بالأعلى)
-    ['x' => 50,  'y' => 60,  'type' => 'O'], // الرفرف الأمامي الأيسر
-    ['x' => 130, 'y' => 120, 'type' => 'X'], // الباب الأيمن (الوسط يمين)
-    ['x' => 50,  'y' => 210, 'type' => 'O'], // الرفرف الخلفي الأيسر
-    ['x' => 90,  'y' => 250, 'type' => 'X'], // الصدام الخلفي (في المنتصف بالأسفل)
+    ['x' => 90,  'y' => 35,  'type' => 'X'],
+    ['x' => 50,  'y' => 60,  'type' => 'O'], 
+    ['x' => 130, 'y' => 120, 'type' => 'X'], 
+    ['x' => 50,  'y' => 210, 'type' => 'O'], 
+    ['x' => 90,  'y' => 250, 'type' => 'X'], 
 ],
     ];
 
@@ -51,5 +51,5 @@ Route::get('/car-entry-exit-doc', function () {
         'margin_bottom'    => 10,
     ]);
 
-    return $pdf->stream('ARO-AL-release-car.pdf');
+    return $pdf->download('ARO-AL-release-car.pdf');
 });
